@@ -7,5 +7,9 @@ name = "wmbench"
 version = "0.1.0"
 description = "Course code for Hearing the Inaudible"
 requires-python = ">=3.12"
-dependencies = ["numpy", "scipy", "librosa"]
+dependencies = ["numpy", "scipy", "librosa", "matplotlib"]
 
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

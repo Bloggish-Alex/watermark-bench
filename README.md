@@ -34,11 +34,34 @@ watermarked                      10.2  yes
 
 A score above 5 counts as detected. The original and watermarked audio are saved to `sessions/01_kickoff/output/`.
 
+## Session 2: FFT and STFT
+
+The homework is `sessions/02_fft_stft/homework.py`; instructions and pseudocode are in the file. After each task, run that task's unit tests:
+
+```bash
+uv run pytest sessions/02_fft_stft -k task1    # or task2, task3, task4
+```
+
+Leave out `-k task1` to run all the tests. Once they all pass, plot Alex's accordion, clarinet and piano recordings. Download them and copy these six files into `sessions/02_fft_stft/recordings/`:
+
+```
+accordion_note.flac   accordion_piece.flac
+clarinet_note.flac    clarinet_piece.flac
+piano_note.flac       piano_piece.flac
+```
+
+Then run:
+
+```bash
+uv run sessions/02_fft_stft/homework.py
+```
+
 ## Layout
 
 ```
 sessions/            one folder per session
   01_kickoff/
+  02_fft_stft/
 src/wmbench/         shared package (import wmbench)
   utils/             audio I/O, synthesized test music
   attacks/           noise, pitch shift, time stretch
