@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+
+# written by the session scripts
+output/
+
+# audio is shared separately, not through git
+*.wav
+*.flac
+*.m4a
+*.mp3
