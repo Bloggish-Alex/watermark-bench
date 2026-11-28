@@ -12,10 +12,33 @@ uv sync
 
 This creates `.venv/` with Python 3.13 and all dependencies, and installs the `wmbench` package from `src/`. Run scripts with `uv run`.
 
+## Session 1: kickoff
+
+Run this first to check your setup:
+
+```bash
+uv run sessions/01_kickoff/kickoff_demo.py
+```
+
+The demo embeds a spread-spectrum watermark in a synthesized *Twinkle Twinkle Little Star*, applies a few attacks, and runs the detector on each version. You should see:
+
+```
+                                score  detected
+original (no watermark)          -0.1  no
+watermarked                      10.2  yes
++ white noise, SNR 20 dB         10.3  yes
++ white noise, SNR -20 dB         2.2  no
++ pitch shift, 1 semitone up     -0.9  no
++ time stretch, 5% faster         0.1  no
+```
+
+A score above 5 counts as detected. The original and watermarked audio are saved to `sessions/01_kickoff/output/`.
+
 ## Layout
 
 ```
 sessions/            one folder per session
+  01_kickoff/
 src/wmbench/         shared package (import wmbench)
   utils/             audio I/O, synthesized test music
   attacks/           noise, pitch shift, time stretch
