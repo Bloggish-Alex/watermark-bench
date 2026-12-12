@@ -39,7 +39,12 @@ def dft(x):
         return X
     """
     # TODO
-    raise NotImplementedError("Task 1: dft()")
+    N = len(x)
+    X = np.zeros(N, dtype=complex)
+    for k in range(N):
+        for n in range(N):
+            X[k] = X[k] + x[n] * np.exp(-2j * np.pi * k * n / N)
+    return X
 
 
 def stft(audio, size=2048, hop=512):
@@ -56,7 +61,12 @@ def stft(audio, size=2048, hop=512):
         return spectra as a 2-D array
     """
     # TODO
-    raise NotImplementedError("Task 2: stft()")
+    rows = helpers.frames(audio, size, hop)
+    window = np.hanning(size)
+    spectra = []
+    for row in rows:
+        spectra.append(np.fft.rfft(row * window))
+    return np.array(spectra)
 
 
 def plot_spectrum(audio, rate):
@@ -69,8 +79,14 @@ def plot_spectrum(audio, rate):
         label the x axis "Frequency (Hz)" and the y axis "Magnitude (dB)"
     """
     # TODO
-    raise NotImplementedError("Task 3: plot_spectrum()")
+    X = np.fft.rfft(audio)
+    freqs = []
+    for k in range(len(X)):
+        freqs.append(k * rate / len(audio))
 
+    plt.plot(freqs, helpers.to_db(X))
+    plt.xlabel("Frequency (Hz)")
+    plt.ylabel("Magnitude (dB)")
 
 def plot_spectrogram(audio, rate):
     """Task 4: plot the spectrogram of a piece in dB, with time (s) on the x axis
@@ -86,7 +102,13 @@ def plot_spectrogram(audio, rate):
         label the x axis "Time (s)" and the y axis "Frequency (Hz)"
     """
     # TODO
-    raise NotImplementedError("Task 4: plot_spectrogram()")
+    S = stft(audio)
+    image = helpers.to_db(S)
+    seconds = len(audio) / rate
+
+    plt.xlabel("Time (s)")
+    plt.ylabel("Frequency (Hz)")
+    plt.imshow(image.T, origin="lower", extent=[0.0, seconds, 0.0, rate / 2.0])
 
 
 def main():
