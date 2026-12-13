@@ -56,12 +56,27 @@ Then run:
 uv run sessions/02_fft_stft/homework.py
 ```
 
+## Session 3: spread-spectrum watermarking
+
+The homework is `sessions/03_ssw/homework.py`: embed a message in a recording, detect it, and plot the bit error rate and SNR against embedding strength. Run the tests for each task as you go:
+
+```bash
+uv run pytest sessions/03_ssw -k task1    # or task2, task3, task4
+```
+
+Once they all pass, make the plot. It uses the recordings already in `sessions/02_fft_stft/recordings/`.
+
+```bash
+uv run sessions/03_ssw/homework.py
+```
+
 ## Layout
 
 ```
 sessions/            one folder per session
   01_kickoff/
   02_fft_stft/
+  03_ssw/
 src/wmbench/         shared package (import wmbench)
   utils/             audio I/O, synthesized test music
   attacks/           noise, pitch shift, time stretch
